@@ -71,3 +71,14 @@ Indicators are *candidate review signals*, **not** validated predictive models o
 Never commit real banking/client data, API keys, full datasets, investigation outputs, personal work files or virtual environments. `data/validated/` and `data/outputs/` are ignored. Verify tracked file contents and Git history before changing the repository to public.
 
 **Status:** portfolio prototype; analytics frozen for integration; four synthetic AI reports evaluated; not production-ready.
+
+## Interactive offline demonstration
+
+From the repository root, install requirements and run:
+
+```powershell
+python -m pytest tests -q
+python -m streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Select one of three fictional customer-month cases. The app creates a temporary Parquet file from hand-authored, illustrative signal fixtures, reuses the existing DuckDB evidence retrieval and Pydantic report validation functions, and displays a deterministic investigation draft with evidence references and human-review questions. The fixtures are not a fresh PySpark output or part of the original reference dataset. No Databricks connection, API key, live LLM call, customer upload or persistent output is required. Public hosting and runtime validation are pending.
