@@ -5,3 +5,4 @@ openai>=2,<3
 pytest>=8,<10
 # PySpark 3.5.7 is required only when executing src/risk_engine.py locally.
 # The validated reference run used Databricks notebooks/01_risk_analytics_databricks.py.
+streamlit>=1.40,<2
