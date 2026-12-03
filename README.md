@@ -72,7 +72,7 @@ Never commit real banking/client data, API keys, full datasets, investigation ou
 
 **Status:** portfolio prototype; analytics frozen for integration; four synthetic AI reports evaluated; not production-ready.
 
-## Interactive offline demonstration
+## Interactive deterministic demonstration
 
 From the repository root, install requirements and run:
 
@@ -81,4 +81,8 @@ python -m pytest tests -q
 python -m streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
-Select one of three fictional customer-month cases. The app creates a temporary Parquet file from hand-authored, illustrative signal fixtures, reuses the existing DuckDB evidence retrieval and Pydantic report validation functions, and displays a deterministic investigation draft with evidence references and human-review questions. The fixtures are not a fresh PySpark output or part of the original reference dataset. No Databricks connection, API key, live LLM call, customer upload or persistent output is required. Public demonstration: **[Launch Transaction Risk Pattern Flagger](https://fcc-transaction-risk-pattern-flagger.streamlit.app/)**. Local regression tests: 9/9 passed; all three local scenarios, public access, cloud investigation execution and fingerprint consistency confirmed by the project owner. Fingerprints are not proof of evidence authenticity or immutable storage.
+Select one of three fictional customer-month cases. The app creates a temporary Parquet file from hand-authored, illustrative signal fixtures, reuses the existing DuckDB evidence retrieval and Pydantic report validation functions, and displays a deterministic investigation draft with evidence references and human-review questions.
+
+**Public demo:** [Launch Transaction Risk Pattern Flagger](https://fcc-transaction-risk-pattern-flagger.streamlit.app/)
+
+The public demo uses three synthetic fixtures and does not run the reference PySpark pipeline, connect to Databricks, call an LLM, accept customer uploads or persist outputs. In the project owner's development environment, 9/9 automated regression tests passed and all three demonstration scenarios completed successfully. Fingerprints support consistency checking but do not establish evidence authenticity or immutable storage. The prototype is not validated or approved for production financial-crime monitoring.
